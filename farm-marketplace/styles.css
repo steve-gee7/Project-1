@@ -1,9 +1,18 @@
+/* GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
     margin: 0;
     background-color: #f4f8f1;
+    color: #333;
 }
 
+
+/* HEADER */
 
 header {
     background-color: #287a36;
@@ -12,52 +21,181 @@ header {
     padding: 25px;
 }
 
+header h1 {
+    margin: 0;
+    font-size: 35px;
+}
+
+header p {
+    margin: 10px 0 0;
+}
+
+
+/* NAVIGATION */
 
 nav {
     background-color: #1d5128;
-    padding: 15px;
+    padding: 16px;
     text-align: center;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin: 15px;
+    margin: 0 20px;
     font-weight: bold;
 }
 
 nav a:hover {
-    color: yellow;
+    color: #ffd700;
 }
 
-section {
-    padding: 25px;
+
+/* HERO SECTION */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 50px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h2 {
+    font-size: 42px;
+    color: #287a36;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+
+/* BUTTON */
+
+.hero-button {
+    display: inline-block;
+    background-color: #287a36;
+    color: white;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.hero-button:hover {
+    background-color: #1d5128;
+}
+
+
+/* ABOUT SECTION */
+
+#about {
+    background-color: white;
+    padding: 50px 20px;
     text-align: center;
 }
 
-.farm-image {
-    width: 80%;
-    max-width: 800px;
-    height: 350px;
-    object-fit: cover;
-    border-radius: 12px;
+#about h2 {
+    color: #287a36;
+    font-size: 30px;
 }
 
-
-section p {
+#about p {
+    max-width: 850px;
+    margin: auto;
     font-size: 17px;
-    line-height: 1.7;
-    color: #333;
+    line-height: 1.8;
 }
 
 
+/* BENEFITS SECTION */
+
+#benefits {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+#benefits h2 {
+    color: #287a36;
+    font-size: 30px;
+}
+
+.benefits-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.benefit-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 280px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.benefit-card h3 {
+    color: #287a36;
+}
+
+.benefit-card p {
+    line-height: 1.7;
+}
 
 
+/* FOOTER */
+
+footer {
+    background-color: #1d5128;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
 
 
+/* RESPONSIVE DESIGN */
 
+@media (max-width: 768px) {
 
+    .hero {
+        flex-direction: column;
+        padding: 25px;
+    }
 
+    .hero-content h2 {
+        font-size: 32px;
+    }
 
+    .hero-image img {
+        height: 300px;
+    }
 
+    nav a {
+        margin: 0 10px;
+    }
 
+}
