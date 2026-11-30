@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresh Farm Produce Market</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Local Farm Produce Market</h1>
+    <p>Direct from our farmers to your table</p>
+  </header>
+
+  <!-- 1. Product & Farmer Gallery -->
+  <section id="gallery">
+    <h2>Fresh Produce & Farmers</h2>
+    <div class="gallery-grid">
+      <div class="card">
+        <img src="https://placeholder.com" alt="Tomatoes">
+        <h3>Organic Tomatoes</h3>
+        <p>Farmer: John Kamau (Kiambu)</p>
+      </div>
+      <div class="card">
+        <img src="https://placeholder.com" alt="Sukuma Wiki">
+        <h3>Fresh Sukuma Wiki</h3>
+        <p>Farmer: Mary Wanjiku (Nyeri)</p>
+      </div>
+      <div class="card">
+        <img src="https://placeholder.com" alt="Avocados">
+        <h3>Hass Avocados</h3>
+        <p>Farmer: Peter Ochieng (Murang'a)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Price List Table -->
+  <section id="prices">
+    <h2>Current Price List</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Produce</th>
+          <th>Farmer</th>
+          <th>Unit</th>
+          <th>Price (KES)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Organic Tomatoes</td>
+          <td>John Kamau</td>
+          <td>1 Kg</td>
+          <td>120</td>
+        </tr>
+        <tr>
+          <td>Fresh Sukuma Wiki</td>
+          <td>Mary Wanjiku</td>
+          <td>1 Bunch</td>
+          <td>30</td>
+        </tr>
+        <tr>
+          <td>Hass Avocados</td>
+          <td>Peter Ochieng</td>
+          <td>1 Piece</td>
+          <td>40</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 3. Order Form -->
+  <section id="order">
+    <h2>Place Your Order</h2>
+    <form action="#" method="POST">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="phone">Phone Number (e.g., M-Pesa):</label>
+      <input type="tel" id="phone" name="phone" required>
+
+      <label for="produce">Select Produce:</label>
+      <select id="produce" name="produce">
+        <option value="tomatoes">Organic Tomatoes (KES 120/kg)</option>
+        <option value="sukuma">Fresh Sukuma Wiki (KES 30/bunch)</option>
+        <option value="avocados">Hass Avocados (KES 40/piece)</option>
+      </select>
+
+      <label for="quantity">Quantity:</label>
+      <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+
+      <label for="address">Delivery Location:</label>
+      <textarea id="address" name="address" rows="3" required></textarea>
+
+      <button type="submit">Submit Order</button>
+    </form>
+  </section>
+</body>
+</html>
