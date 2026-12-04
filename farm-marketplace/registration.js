@@ -95,11 +95,12 @@ loginForm.addEventListener("submit", function(event) {
 
     // Redirect according to account type
     if (loggedInUser.accountType === "farmer") {
-        alert("Welcome, Farmer " + loggedInUser.fullName + "!");
-        // Farmer dashboard will come here
-    } else if (loggedInUser.accountType === "buyer") {
-        alert("Welcome, Buyer " + loggedInUser.fullName + "!");
-        // Buyer dashboard will come here
-    }
+    alert("Welcome, Farmer " + loggedInUser.fullName + "!");
+    window.location.href = "farmer-dashboard.html";
+
+} else if (loggedInUser.accountType === "buyer") {
+    alert("Welcome, Buyer " + loggedInUser.fullName + "!");
+    alert("Buyer dashboard is coming soon!");
+}
 
 });
