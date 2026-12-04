@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard - Farm Produce Market</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body><header>
+    <h1>Farmer Dashboard</h1>
+    <p>Manage your farm products in one place.</p>
+</header>
+
+<nav>
+    <a href="welcome.html">Home</a>
+    <a href="#add-product">Add Product</a>
+    <a href="#my-products">My Products</a>
+    <a href="#" id="logoutBtn">Logout</a>
+</nav>
+
+<main class="dashboard">
+
+    <section id="add-product">
+        <h2>Add a New Product</h2>
+
+        <form id="productForm">
+
+            <label for="productName">Product Name</label>
+            <input type="text" id="productName" required>
+
+            <label for="productCategory">Category</label>
+            <input type="text" id="productCategory" required>
+
+            <label for="productPrice">Price per Unit (KSh)</label>
+            <input type="number" id="productPrice" min="1" required>
+
+            <label for="productQuantity">Available Quantity</label>
+            <input type="number" id="productQuantity" min="1" required>
+
+            <label for="productDescription">Description</label>
+            <textarea id="productDescription" required></textarea>
+
+            <button type="submit">Add Product</button>
+
+        </form>
+    </section>
+
+    <section id="my-products">
+        <h2>My Products</h2>
+        <div id="productList">
+            <p>You have not added any products yet.</p>
+        </div>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

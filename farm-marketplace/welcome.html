@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Farm Produce Market</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Farm Produce Market</h1>
+        <p>Connecting Farmers to Buyers</p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#login">Login</a>
+        <a href="#register">Register</a>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <main>
+
+        <section id="home">
+
+            <div class="hero">
+
+                <div class="hero-content">
+
+                    <h2>Fresh Produce.<br>Direct from Farmers.</h2>
+
+                    <p>
+                        Welcome to Farm Produce Market, a digital marketplace
+                        designed to connect farmers directly with buyers.
+                        Discover farm products, explore available produce
+                        and create opportunities for farmers to reach
+                        more customers.
+                    </p>
+
+                    <p>
+                        Whether you are a farmer looking to sell your produce
+                        or a buyer searching for fresh and affordable products,
+                        our marketplace brings you together.
+                    </p>
+
+                    <a href="#login" class="hero-button">Get Started</a>
+
+                </div>
+
+                <div class="hero-image">
+
+                    <img src="produce.jpeg" alt="Fresh farm produce" style="display :block; margin : 20px auto; width: 100%; max-width: 550px; border-radius: 10px;">"
+                         alt="Fresh produce harvested from farms">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+
+            <h2>About Our Marketplace</h2>
+
+            <p>
+                Farm Produce Market is a platform that helps farmers
+                showcase their agricultural products and allows buyers
+                to conveniently browse and purchase available produce.
+                We aim to make agricultural trading more accessible,
+                convenient and efficient.
+            </p>
+
+        </section>
+
+        <!-- WHY CHOOSE US SECTION -->
+        <section id="benefits">
+
+            <h2>Why Use Farm Produce Market?</h2>
+
+            <div class="benefits-container">
+
+                <div class="benefit-card">
+                    <h3>For Farmers</h3>
+                    <p>
+                        Showcase your produce, manage your listings
+                        and reach potential buyers.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3>For Buyers</h3>
+                    <p>
+                        Browse available products, compare prices
+                        and discover produce offered by farmers.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3>Convenient Marketplace</h3>
+                    <p>
+                        Discover farm products in one place and
+                        connect with the people who produce them.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- REGISTRATION PAGE -->
+        <section id="register" class="register-section">
+
+            <div class="register-container">
+
+                <h2>Create Your Account</h2>
+
+                <p>Join Farm Produce Market today.</p>
+
+                <form id="registerForm">
+
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName"
+                           placeholder="Enter your full name" required>
+
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                           placeholder="Enter your email" required>
+
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone"
+                           placeholder="Enter your phone number" required>
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password"
+                           placeholder="Create a password" required>
+
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword"
+                           placeholder="Confirm your password" required>
+
+                    <label for="accountType">Register As</label>
+                    <select id="accountType" required>
+                        <option value="">Select account type</option>
+                        <option value="farmer">Farmer</option>
+                        <option value="buyer">Buyer</option>
+                    </select>
+
+                    <button type="submit">Create Account</button>
+
+                    <p class="login-link">
+                        Already have an account?
+                        <a href="#login">Login here</a>
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+        <!-- LOGIN PAGE -->
+<section id="login" class="login-section">
+
+    <div class="login-container">
+
+        <h2>Welcome Back!</h2>
+
+        <p>Login to your Farm Produce Market account.</p>
+
+        <form id="loginForm">
+
+            <label for="loginEmail">Email Address</label>
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Enter your email address"
+                required
+            >
+
+            <label for="loginPassword">Password</label>
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+            <p class="register-link">
+                Don't have an account?
+                <a href="#register">Register here</a>
+            </p>
+
+        </form>
+
+    </div>
+
+</section>
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Farm Produce Market. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
