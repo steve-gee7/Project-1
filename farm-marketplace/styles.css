@@ -479,3 +479,96 @@ body:has(#register:target) #login {
     font-weight: bold;
     text-decoration: none;
 }
+
+/* FARMER DASHBOARD */
+
+.dashboard {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 25px;
+}
+
+/* DASHBOARD SECTIONS */
+
+.dashboard section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard h2 {
+    color: #287a36;
+    margin-bottom: 20px;
+}
+
+/* PRODUCT FORM */
+
+#productForm {
+    display: flex;
+    flex-direction: column;
+}
+
+#productForm label {
+    margin: 10px 0 5px;
+    font-weight: bold;
+}
+
+#productForm input,
+#productForm textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    width: 100%;
+}
+
+#productForm textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#productForm button {
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #287a36;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#productForm button:hover {
+    background-color: #1d5c29;
+}
+
+/* PRODUCT LIST */
+
+#productList {
+    display: grid;
+    gap: 15px;
+}
+
+.product-card {
+    padding: 18px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    background-color: #f9fcf8;
+}
+
+.product-card h3 {
+    color: #287a36;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+}
