@@ -257,3 +257,80 @@ productForm?.addEventListener("submit", function(event) {
 
 // Load existing products
 displayProducts();
+
+// BUYER DASHBOARD FUNCTIONALITY
+
+const availableProducts = document.getElementById("availableProducts");
+const searchProducts = document.getElementById("searchProducts");
+const cartItems = document.getElementById("cartItems");
+
+// Display products uploaded by farmers
+function displayAvailableProducts(searchTerm = "") {
+
+    if (!availableProducts) return;
+
+    const products = JSON.parse(localStorage.getItem("products")) || [];
+
+    const filteredProducts = products.filter(product =>
+        product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        product.category.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
+    availableProducts.innerHTML = "";
+
+    if (filteredProducts.length === 0) {
+        availableProducts.textContent = "No products found.";
+        return;
+    }
+
+    filteredProducts.forEach(product => {
+
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        const image = document.createElement("img");
+        image.src = product.image;
+        image.alt = product.name;
+
+        const details = document.createElement("div");
+        details.className = "product-details";
+
+        const name = document.createElement("h3");
+        name.textContent = product.name;
+
+        const category = document.createElement("p");
+        category.textContent = "Category: " + product.category;
+
+        const price = document.createElement("p");
+        price.textContent = "Price: KSh " + product.price;
+
+        const quantity = document.createElement("p");
+        quantity.textContent = "Available: " + product.quantity;
+
+        const description = document.createElement("p");
+        description.textContent = product.description;
+
+        const button = document.createElement("button");
+        button.textContent = "Add to Cart";
+        button.disabled = product.quantity <= 0;
+
+        button.addEventListener("click", function() {
+            addToCart(product.id);
+        });
+
+        details.append(name, category, price, quantity, description, button);
+
+        card.append(image, details);
+
+        availableProducts.appendChild(card);
+
+    });
+}
+
+// Search products
+searchProducts?.addEventListener("input", function() {
+    displayAvailableProducts(this.value);
+});
+
+// Load products when buyer dashboard opens
+displayAvailableProducts();
