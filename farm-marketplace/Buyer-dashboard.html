@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Buyer Dashboard - Farm Produce Market</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Farm Produce Market</h1>
+        <p>Fresh produce directly from farmers.</p>
+    </header>
+
+    <nav>
+        <a href="welcomeNote.html">Home</a>
+        <a href="#products">Browse Products</a>
+        <a href="#cart">My Cart</a>
+        <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+
+    <main class="buyer-dashboard">
+
+        <section class="buyer-welcome">
+            <h2>Welcome to Your Dashboard!</h2>
+            <p>Discover fresh farm produce from farmers around you.</p>
+        </section>
+
+        <section class="buyer-search">
+            <h2>Find Products</h2>
+
+            <input
+                type="text"
+                id="searchProducts"
+                placeholder="Search for tomatoes, potatoes, maize..."
+            >
+        </section>
+
+        <section id="products">
+            <h2>Available Farm Products</h2>
+
+            <div id="availableProducts">
+                <p>Products will appear here.</p>
+            </div>
+        </section>
+
+        <section id="cart">
+            <h2>My Shopping Cart</h2>
+
+            <div id="cartItems">
+                <p>Your shopping cart is empty.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Farm Produce Market. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
