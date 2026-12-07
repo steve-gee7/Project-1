@@ -100,7 +100,7 @@ loginForm?.addEventListener("submit", function(event) {
 
 } else if (loggedInUser.accountType === "buyer") {
     alert("Welcome, Buyer " + loggedInUser.fullName + "!");
-    alert("Buyer dashboard is coming soon!");
+    window.location.href = "buyer-dashboard.html";
 }
 
 });
