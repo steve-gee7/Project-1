@@ -2,7 +2,7 @@
 
 const registerForm = document.getElementById("registerForm");
 
-registerForm.addEventListener("submit", function(event) {
+registerForm?.addEventListener("submit", function(event) {
 
     // Prevent page from refreshing
     event.preventDefault();
@@ -67,7 +67,7 @@ registerForm.addEventListener("submit", function(event) {
 
 const loginForm = document.getElementById("loginForm");
 
-loginForm.addEventListener("submit", function(event) {
+loginForm?.addEventListener("submit", function(event) {
 
     // Prevent page from refreshing
     event.preventDefault();
@@ -104,3 +104,156 @@ loginForm.addEventListener("submit", function(event) {
 }
 
 });
+
+// PRODUCT IMAGE PREVIEW
+
+const productImage = document.getElementById("productImage");
+const previewImage = document.getElementById("previewImage");
+
+productImage?.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) {
+        previewImage.style.display = "none";
+        return;
+    }
+
+    // Check that the selected file is an image
+    if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        this.value = "";
+        previewImage.style.display = "none";
+        return;
+    }
+
+    // Check image size (maximum 2 MB)
+    if (file.size > 2 * 1024 * 1024) {
+        alert("Image is too large. Please select an image below 2 MB.");
+        this.value = "";
+        previewImage.style.display = "none";
+        return;
+    }
+
+    // Display image preview
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+        previewImage.src = event.target.result;
+        previewImage.style.display = "block";
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+// FARMER PRODUCT MANAGEMENT
+
+const productForm = document.getElementById("productForm");
+const productList = document.getElementById("productList");
+
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+// Display farmer's products
+function displayProducts() {
+
+    if (!productList || !currentUser) return;
+
+    let products = JSON.parse(localStorage.getItem("products")) || [];
+
+    const farmerProducts = products.filter(product =>
+        product.farmerEmail === currentUser.email
+    );
+
+    productList.innerHTML = "";
+
+    if (farmerProducts.length === 0) {
+        productList.textContent = "You have not added any products yet.";
+        return;
+    }
+
+    farmerProducts.forEach(product => {
+
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        const image = document.createElement("img");
+        image.src = product.image;
+        image.alt = product.name;
+
+        const details = document.createElement("div");
+        details.className = "product-details";
+
+        details.innerHTML = `
+            <h3>${product.name}</h3>
+            <p>Category: ${product.category}</p>
+            <p class="product-price">KSh ${product.price}</p>
+            <p>Quantity: ${product.quantity}</p>
+            <p>${product.description}</p>
+        `;
+
+        card.appendChild(image);
+        card.appendChild(details);
+
+        productList.appendChild(card);
+
+    });
+}
+
+// Save a new product
+productForm?.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (!currentUser || currentUser.accountType !== "farmer") {
+        alert("Please log in using a farmer account.");
+        return;
+    }
+
+    const file = productImage.files[0];
+
+    if (!file) {
+        alert("Please select a product image.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function() {
+
+        let products = JSON.parse(localStorage.getItem("products")) || [];
+
+        const newProduct = {
+            id: Date.now(),
+            name: document.getElementById("productName").value.trim(),
+            category: document.getElementById("productCategory").value.trim(),
+            price: Number(document.getElementById("productPrice").value),
+            quantity: Number(document.getElementById("productQuantity").value),
+            description: document.getElementById("productDescription").value.trim(),
+            image: reader.result,
+            farmerEmail: currentUser.email
+        };
+
+        products.push(newProduct);
+
+        try {
+            localStorage.setItem("products", JSON.stringify(products));
+
+            alert("Product added successfully!");
+
+            productForm.reset();
+            previewImage.style.display = "none";
+
+            displayProducts();
+
+        } catch (error) {
+            alert("Storage is full. Try using a smaller image.");
+        }
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+// Load existing products
+displayProducts();
