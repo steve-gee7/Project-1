@@ -334,3 +334,98 @@ searchProducts?.addEventListener("input", function() {
 
 // Load products when buyer dashboard opens
 displayAvailableProducts();
+
+// SHOPPING CART FUNCTIONALITY
+
+function addToCart(productId) {
+
+    const products = JSON.parse(localStorage.getItem("products")) || [];
+
+    const product = products.find(item => item.id === productId);
+
+    if (!product || product.quantity <= 0) {
+        alert("This product is currently unavailable.");
+        return;
+    }
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const existingItem = cart.find(item => item.productId === productId);
+
+    if (existingItem) {
+
+        if (existingItem.quantity >= product.quantity) {
+            alert("You cannot add more than the available stock.");
+            return;
+        }
+
+        existingItem.quantity++;
+
+    } else {
+
+        cart.push({
+            productId: productId,
+            quantity: 1
+        });
+
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    displayCart();
+
+    alert(product.name + " added to cart!");
+}
+
+// Display shopping cart
+function displayCart() {
+
+    if (!cartItems) return;
+
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const products = JSON.parse(localStorage.getItem("products")) || [];
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItems.textContent = "Your shopping cart is empty.";
+        return;
+    }
+
+    let total = 0;
+
+    cart.forEach(item => {
+
+        const product = products.find(p => p.id === item.productId);
+
+        if (!product) return;
+
+        const subtotal = product.price * item.quantity;
+
+        total += subtotal;
+
+        const cartCard = document.createElement("div");
+
+        const productName = document.createElement("h3");
+        productName.textContent = product.name;
+
+        const quantity = document.createElement("p");
+        quantity.textContent = "Quantity: " + item.quantity;
+
+        const price = document.createElement("p");
+        price.textContent = "Subtotal: KSh " + subtotal;
+
+        cartCard.append(productName, quantity, price);
+
+        cartItems.appendChild(cartCard);
+
+    });
+
+    const totalElement = document.createElement("h3");
+    totalElement.textContent = "Total: KSh " + total;
+
+    cartItems.appendChild(totalElement);
+}
+
+// Load cart when dashboard opens
+displayCart();
