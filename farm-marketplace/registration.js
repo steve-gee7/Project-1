@@ -191,6 +191,14 @@ function displayProducts() {
             <p>Quantity: ${product.quantity}</p>
             <p>${product.description}</p>
         `;
+        const editButton = document.createElement("button");
+editButton.textContent = "Edit Product";
+
+editButton.addEventListener("click", function() {
+    editProduct(product.id);
+});
+
+details.appendChild(editButton);
 
         card.appendChild(image);
         card.appendChild(details);
@@ -200,6 +208,52 @@ function displayProducts() {
     });
 }
 
+// Edit existing product
+function editProduct(productId) {
+
+    let products = JSON.parse(localStorage.getItem("products")) || [];
+
+    const product = products.find(item =>
+        item.id === productId &&
+        item.farmerEmail === currentUser.email
+    );
+
+    if (!product) {
+        alert("Product not found.");
+        return;
+    }
+
+    const newName = prompt("Enter product name:", product.name);
+    if (newName === null) return;
+
+    const newCategory = prompt("Enter product category:", product.category);
+    if (newCategory === null) return;
+
+    const newPrice = prompt("Enter product price:", product.price);
+    if (newPrice === null) return;
+
+    const newDescription = prompt("Enter product description:", product.description);
+    if (newDescription === null) return;
+
+    if (!newName.trim() || !newCategory.trim() ||
+        !newDescription.trim() || !Number.isFinite(Number(newPrice)) ||
+        Number(newPrice) <= 0) {
+
+        alert("Please enter valid product details.");
+        return;
+    }
+
+    product.name = newName.trim();
+    product.category = newCategory.trim();
+    product.price = Number(newPrice);
+    product.description = newDescription.trim();
+
+    localStorage.setItem("products", JSON.stringify(products));
+
+    alert("Product updated successfully!");
+
+    displayProducts();
+}
 // Save a new product
 productForm?.addEventListener("submit", function(event) {
 
