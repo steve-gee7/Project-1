@@ -3,9 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Buyer Dashboard - Farm Produce Market</title>
-
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -19,7 +17,8 @@
     <nav>
         <a href="welcomeNote.html">Home</a>
         <a href="#products">Browse Products</a>
-        <a href="#cart">My Cart</a>
+        <a href="#price-list">Price List</a>
+        <a href="#cart">My Cart & Order</a>
         <a href="#" id="logoutBtn">Logout</a>
     </nav>
 
@@ -30,29 +29,92 @@
             <p>Discover fresh farm produce from farmers around you.</p>
         </section>
 
+        <!-- SEARCH & FARMER FILTER -->
         <section class="buyer-search">
             <h2>Find Products</h2>
-
             <input
                 type="text"
                 id="searchProducts"
-                placeholder="Search for tomatoes, potatoes, maize..."
+                placeholder="Search by produce, category, or farmer name..."
             >
+            <div id="farmerFilters" class="farmer-filters"></div>
         </section>
 
+        <!-- PRODUCT GALLERY -->
         <section id="products">
             <h2>Available Farm Products</h2>
-
             <div id="availableProducts">
                 <p>Products will appear here.</p>
             </div>
         </section>
 
-        <section id="cart">
-            <h2>My Shopping Cart</h2>
+        <!-- PRICE LIST TABLE -->
+        <section id="price-list">
+            <h2>Market Price List (KES)</h2>
+            <div class="table-wrapper">
+                <table class="price-table">
+                    <thead>
+                        <tr>
+                            <th>Produce</th>
+                            <th>Category</th>
+                            <th>Farmer</th>
+                            <th>Stock</th>
+                            <th>Price (KES)</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="priceTableBody">
+                        <tr><td colspan="6">No products available.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-            <div id="cartItems">
-                <p>Your shopping cart is empty.</p>
+        <!-- SHOPPING CART & DELIVERY ORDER FORM -->
+        <section id="cart">
+            <h2>My Shopping Cart & Delivery Details</h2>
+
+            <div class="checkout-layout">
+                <div>
+                    <h3>Selected Items</h3>
+                    <div id="cartItems">
+                        <p>Your shopping cart is empty.</p>
+                    </div>
+                </div>
+
+                <form id="deliveryForm" class="delivery-form" novalidate>
+                    <h3>Delivery Information</h3>
+
+                    <label for="deliveryName">Recipient Full Name *</label>
+                    <input type="text" id="deliveryName" placeholder="e.g. Jane Wanjiku">
+                    <span class="error-msg" id="nameError">Enter at least 3 characters.</span>
+
+                    <label for="deliveryPhone">Phone Number (M-Pesa / Call) *</label>
+                    <input type="tel" id="deliveryPhone" placeholder="e.g. 0712345678 or +254712345678">
+                    <span class="error-msg" id="phoneError">Enter a valid Kenyan phone number (07XXXXXXXX or 01XXXXXXXX).</span>
+
+                    <label for="deliveryTown">Town / Delivery Zone *</label>
+                    <select id="deliveryTown">
+                        <option value="">-- Select Delivery Area --</option>
+                        <option value="Nairobi">Nairobi</option>
+                        <option value="Kiambu / Thika">Kiambu / Thika</option>
+                        <option value="Nakuru">Nakuru</option>
+                        <option value="Eldoret">Eldoret</option>
+                        <option value="Kisumu">Kisumu</option>
+                        <option value="Mombasa">Mombasa</option>
+                    </select>
+                    <span class="error-msg" id="townError">Please select a delivery town or zone.</span>
+
+                    <label for="deliveryAddress">Estate / Street / Landmark *</label>
+                    <textarea id="deliveryAddress" rows="3" placeholder="e.g. Kilimani, Argwings Kodhek Rd, Apt 4B"></textarea>
+                    <span class="error-msg" id="addressError">Please provide clear delivery directions.</span>
+
+                    <span class="error-msg" id="cartError">Please add at least one product to your cart before ordering.</span>
+
+                    <button type="submit" class="order-submit-btn">Confirm & Place Order</button>
+
+                    <div id="orderReceipt" class="order-receipt"></div>
+                </form>
             </div>
         </section>
 
