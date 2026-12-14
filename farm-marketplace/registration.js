@@ -127,7 +127,14 @@ productImage?.addEventListener("change", function() {
 const productForm = document.getElementById("productForm");
 const productList = document.getElementById("productList");
 const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+// GET A UNIQUE CART KEY FOR EACH BUYER
+function getCartKey() {
+    if (!currentUser || !currentUser.email) {
+        return "cart";
+    }
 
+    return `cart_${currentUser.email.toLowerCase().trim()}`;
+}
 function displayProducts() {
     if (!productList || !currentUser) return;
 
@@ -448,7 +455,7 @@ function addToCart(productId) {
         return;
     }
 
-    let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    let cart = JSON.parse(localStorage.getItem(getCartKey()) || "[]");
     const existingItem = cart.find(item => item.productId === productId);
 
     if (existingItem) {
@@ -464,14 +471,14 @@ function addToCart(productId) {
         });
     }
 
-    localStorage.setItem("cart", JSON.stringify(cart));
+    localStorage.setItem(getCartKey(), JSON.stringify(cart));
     displayCart();
 }
 
 function displayCart() {
     if (!cartItems) return;
 
-    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    const cart = JSON.parse(localStorage.getItem(getCartKey()) || "[]");
     const products = JSON.parse(localStorage.getItem("products") || "[]");
 
     cartItems.innerHTML = "";
@@ -552,17 +559,17 @@ cartCard.append(
     cartItems.appendChild(totalElement);
 }
 function removeFromCart(productId) {
-    let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    let cart = JSON.parse(localStorage.getItem(getCartKey()) || "[]");
 
     cart = cart.filter(item => item.productId !== productId);
 
-    localStorage.setItem("cart", JSON.stringify(cart));
+    localStorage.setItem(getCartKey(), JSON.stringify(cart));
 
     displayCart();
 }
 function updateCartQuantity(productId, change) {
 
-    let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    let cart = JSON.parse(localStorage.getItem(getCartKey()) || "[]");
     const products = JSON.parse(localStorage.getItem("products") || "[]");
 
     const cartItem = cart.find(item => item.productId === productId);
@@ -587,7 +594,7 @@ function updateCartQuantity(productId, change) {
 
     }
 
-    localStorage.setItem("cart", JSON.stringify(cart));
+    localStorage.setItem(getCartKey, JSON.stringify(cart));
 
     displayCart();
 }
