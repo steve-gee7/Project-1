@@ -598,3 +598,58 @@ if (availableProducts) {
     displayAvailableProducts();
     displayCart();
 }
+// CHECKOUT - DELIVERY DETAILS VALIDATION
+
+const deliveryForm = document.getElementById("deliveryForm");
+
+if (deliveryForm) {
+    deliveryForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        // Get delivery details
+        const name = document.getElementById("deliveryName").value.trim();
+        const phone = document.getElementById("deliveryPhone").value.trim();
+        const town = document.getElementById("deliveryTown").value.trim();
+        const address = document.getElementById("deliveryAddress").value.trim();
+
+        // Clear previous errors
+        document.getElementById("nameError").textContent = "";
+        document.getElementById("phoneError").textContent = "";
+        document.getElementById("townError").textContent = "";
+        document.getElementById("addressError").textContent = "";
+
+        let valid = true;
+
+        // Validate name
+        if (name === "") {
+            document.getElementById("nameError").textContent = "Please enter your full name.";
+            valid = false;
+        }
+
+        // Validate Kenyan phone number
+        const phonePattern = /^(?:\+254|0)(?:7|1)\d{8}$/;
+
+        if (!phonePattern.test(phone)) {
+            document.getElementById("phoneError").textContent = "Enter a valid Kenyan phone number.";
+            valid = false;
+        }
+
+        // Validate town
+        if (town === "") {
+            document.getElementById("townError").textContent = "Please enter your town.";
+            valid = false;
+        }
+
+        // Validate address
+        if (address === "") {
+            document.getElementById("addressError").textContent = "Please enter your delivery address.";
+            valid = false;
+        }
+
+        if (!valid) {
+            return;
+        }
+
+        alert("Delivery details validated successfully!");
+    });
+}
