@@ -526,14 +526,39 @@ function displayCart() {
         subtotalElement.style.fontWeight = "bold";
         subtotalElement.textContent = "Subtotal: " + formatKES(subtotal);
 
-        cartCard.append(productName, price, quantityControls, subtotalElement);
-        cartItems.appendChild(cartCard);
+// REMOVE FROM CART BUTTON
+const removeButton = document.createElement("button");
+removeButton.type = "button";
+removeButton.textContent = "Remove";
+removeButton.className = "remove-cart-btn";
+
+removeButton.addEventListener("click", function() {
+    removeFromCart(product.id);
+});
+
+cartCard.append(
+    productName,
+    price,
+    quantityControls,
+    subtotalElement,
+    removeButton
+);
+       cartItems.appendChild(cartCard);
     });
 
     const totalElement = document.createElement("h3");
     totalElement.style.color = "#287a36";
     totalElement.textContent = "Total Payable: " + formatKES(total);
     cartItems.appendChild(totalElement);
+}
+function removeFromCart(productId) {
+    let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+    cart = cart.filter(item => item.productId !== productId);
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    displayCart();
 }
 function updateCartQuantity(productId, change) {
 
